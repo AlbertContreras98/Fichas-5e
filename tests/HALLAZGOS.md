@@ -1618,3 +1618,177 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Propuesta: en `m-next`, si no queda ningún NPC en pie, el aviso con «Terminar combate»; en la fila `cur`, una línea con `b.at` del monstruo; `toLocaleString('es-ES', { useGrouping: 'always' })` o sin puntos en ninguna; y el texto de la ventana según el tipo de fila.
 - Prioridad: frecuencia 1 + olvido 1 + coste 3 = 5
 - Estado: arreglado (2026-11-14): aviso con «Terminar combate» cuando no queda ningún enemigo en pie; los ataques del que tiene el turno salen en su fila; los PX siempre con punto de miles; la ventana de una criatura caída tiene su propio texto.
+
+### 155. Los rombos de espacios de conjuro de la cabecera no dicen qué son
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa: debajo de los PG, los rombos de los rasgos llevan su nombre («Aguante de piedra ◆◆◆ · Forma grande ◆», pícaro, `036-partida-rogue`), pero los de los espacios de conjuro van sin nada: el druida de nivel 5 ve «◆◆◆◆ ◆◆◆ ◆◆» sin saber qué grupo es el nivel 1, 2 o 3 (`035-partida-druid`), y el mago, el explorador y el brujo ven «◆◆» o «◆» sueltos (`031`, `032`, `034`, `014-crear-hecho`). Solo lo explica el paso 4 del tutorial. Al gastar uno (`044`–`047`) el rombo vacío tampoco dice de qué nivel era.
+- Qué debería pasar: que se lea de un vistazo, como en los rasgos.
+- Propuesta: una etiqueta corta delante de cada grupo, con el mismo estilo que los rasgos: «Nv 1 ◆◆◆◆ · Nv 2 ◆◆◆ · Nv 3 ◆◆»; para el brujo, «Pacto (nv 1) ◆».
+- Prioridad: frecuencia 3 + olvido 2 + coste 3 = 8
+- Estado: pendiente
+
+### 156. En el móvil, los avisos tapan la parte de abajo de las ventanas y los botones
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa: en el móvil las ventanas salen abajo y los avisos también, encima, durante 7 segundos (o 30). Tapan justo la zona donde suelen estar los botones, y mientras se ven no se puede pulsar lo de debajo (el guion tiene que cerrarlos para seguir). El guion lo detecta en 53 sitios; en las capturas:
+  - **Vida y estado** (`039-aviso-dano`, `047`): «Daño recibido», con sus botones «La supero / La fallo» de la concentración, tapa Estados, Agotamiento, «Terminar concentración» y «+ Efecto con duración». «Curación» (`040`) tapa Agotamiento.
+  - **Partida y Combate**: «Lanzas…» tapa los «Lanzar» de la lista (`045`, `046`, `105-aviso-truco`); «¡Combate!» (`078`) y «Ataque con Hoz» (`081`) tapan «Atacar»; «Esquivar» (`080`) tapa «Lanzar» y «Beber»; «Golpe desarmado» (`115`) tapa «Sin gastar acción»; «Descanso largo terminado» (`076`) tapa los enlaces de Características.
+  - **Criaturas** (`091`, `094`): «Te transformas» y «Vuelves a tu forma» tapan «Transformarte».
+  - **Tienda** (`152`): «Compras» tapa «Comprar» y «Regatear».
+  - **Máster**: «Modo máster» (sale cada vez que entras) tapa el campo y «Crear» de Campañas (`120`); «… está ensangrentado» tapa la iniciativa, la CA, los PG, «−/+» y la «×» del que tiene el turno (`136`); «Daño a varios» tapa la explicación de la ventana del NPC caído (`140`); al crear una tienda se apilan dos avisos (`146`–`148`); el recibo y «Modo máster» también se apilan (`157`).
+  - En PC tapan menos (abajo a la derecha), pero caen sobre la columna «Sin gastar acción» del combate.
+- Qué debería pasar: los avisos no tapan lo que hay que tocar a continuación.
+- Propuesta: con una ventana abierta en el móvil, sacar los avisos arriba (debajo de la cabecera) o dentro de la propia ventana; o dejar abajo un hueco del alto del aviso. Que los avisos sin botones duren menos, que no se apilen más de dos y que «Modo máster» solo salga la primera vez.
+- Prioridad: frecuencia 3 + olvido 2 + coste 2 = 7
+- Estado: pendiente
+
+### 157. En el móvil, muchos botones y enlaces son demasiado pequeños para el dedo
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa: el guion mide en el móvil todo lo que se pulsa y encuentra 36 tipos de botones de menos de 32 px de alto (lo recomendado para el dedo es 44–48 px). Los que más salen:
+  - **27 px**: los botones pequeños (`.b.sm`): «Usar» y «Lanzar» de Magia, «Añadir arma / armadura / herramienta», «Crear conjuro», «Buscar conjuros», «Hecho» y «Cerrar» de las ventanas, «Comprar», «Regatear», «Vender», «Quitar», «Resistencia (½)», «Mostrar QR», «Editar», «Borrar», «Deshacer» del máster, «Saltar / Atrás / Siguiente» del tutorial (más de 120 botones distintos).
+  - **29 px**: las fichas de habilidades del asistente, «Equipada» / «Puesta» / maestría de las armas, las categorías de Objetos y la «×» de cerrar los avisos (21 × 29).
+  - **17–22 px**: los enlaces del glosario («¿Puntuación o modificador?», «Acción», «Reacción», «Movimiento», «Cobertura», «Agotamiento»…), «Qué hace» y «Detalles», los rombos de espacios y usos (20 px), las etiquetas M / C / R (18 px), la «×» de quitar conjuros en el asistente (19 px) y, en el máster, «Estado», «Ver ficha», «Estados y notas» y «Muerto / Incapacitado» de cada fila (19 px).
+  - **Máster**: la «×» de quitar una fila (25 × 27, al lado de los PG), «−/+» (35 × 27) y las casillas de «Daño a varios» y «Terminar el combate» (13 × 13; se puede tocar el texto, pero no se ve).
+  - Capturas: `014-crear-hecho`, `031`–`037` (Partida), `038` (Vida), `056` (Objetos), `079` (Combate), `132`–`143` (máster), `159`–`168` (tutorial).
+- Qué debería pasar: que todo lo que se toca durante la partida tenga al menos 40–44 px de zona táctil.
+- Propuesta: en `@media (pointer: coarse)`, subir `.b.sm`, `.chip`, `.pip`, `.lnk`, `.term`, `summary` y `.toast .x` a `min-height: 40px` (o ampliar solo la zona táctil con `padding` o un `::after` transparente, para no cambiar el dibujo); casillas de 20–22 px; separar la «×» de quitar de los PG en el máster.
+- Prioridad: frecuencia 3 + olvido 2 + coste 2 = 7
+- Estado: pendiente
+
+### 158. Objetos: la barra del cinturón tapa la lista, y lo que va en el cinturón no sale en ella
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa: en la ventana Objetos, la barra flotante del cinturón (Mapa · Pociones · Raciones) se queda abajo, encima de la lista, y tapa las filas que pasan por debajo (`056-objetos`: «Mapa: La cripta» y su «›»; en la ventana entera, «Mochila» y «Saco de dormir»). Además, las pociones (6), las raciones (10) y el mapa con imagen no salen en la lista: «Comida y bebida (1)» solo enseña el odre y «Mapas (1)» solo el mapa sin imagen. Lo explica una frase al final de todo («Los mapas, las pociones… están en el cinturón de abajo»), que el novato no llega a leer: busca la poción en la lista y no la encuentra. También se escribe «64.5 libras» con punto en vez de coma.
+- Qué debería pasar: la barra no tapa nada y cada cosa se encuentra donde se busca.
+- Propuesta: dejar debajo de la lista un hueco del alto de la barra (`padding-bottom`); poner la frase del cinturón arriba, o mostrar en cada categoría una fila «En el cinturón: 6 pociones ›» que abra lo mismo que la barra. Peso con `toLocaleString('es-ES')`.
+- Prioridad: frecuencia 2 + olvido 2 + coste 3 = 7
+- Estado: pendiente
+
+### 159. Máster en el móvil: la barra de pestañas no cabe con 4 jugadores
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa: a 390 px, «Combate · Tiendas · Zyo · Vhaeryn · Bruno · Elarion» no cabe: el último sale cortado («Elar», o «El») debajo del engranaje, sin ninguna señal de que la barra se desplaza (`124-master-jugadores`, `125`, `128`–`158`). Con la pestaña de Elarion abierta, la marca de «pestaña activa» casi no se ve. La cabecera también cambia de forma: con «añade a tus jugadores con su QR» los botones «Campañas» y «+ Jugador» van debajo del título (`119`–`123`) y con «4 jugadores» van a la derecha (`124`).
+- Qué debería pasar: se ve que hay más jugadores y se llega a ellos sin adivinar.
+- Propuesta: en el móvil, separar la fila de los jugadores de la de «Combate · Tiendas» (o poner los jugadores en un desplegable «Jugadores ▾»), o dar a la barra un degradado en el borde y desplazarla sola hasta la pestaña activa (`scrollIntoView({inline: 'nearest'})`). Cabecera siempre con la misma colocación.
+- Prioridad: frecuencia 2 + olvido 2 + coste 3 = 7
+- Estado: pendiente
+
+### 160. Palabras que un novato no entiende
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa (cada una sale sin explicación al lado):
+  - **VD** («VD máximo 1», «VD 1/4», «Goblin esbirro · VD 1/8») en Criaturas (`085`–`094`) y en el bestiario del máster (`128`–`131`).
+  - **SRD 5.2** («Texto del SRD 5.2», buscador de conjuros, `050`).
+  - **JSON** («Copiar JSON», «Pega el JSON de una ficha», «Importar archivo .json», «Exportar archivo .json»; en Copia de seguridad, compartir, tienda y recibo).
+  - **PPt, PO, PE, PP, PC** en Dinero (`067`): se explica abajo, en letra pequeña, con la equivalencia, pero no qué moneda es cada una.
+  - **«−/+»** en cada NPC del máster (`132`–`141`): no dice que abre Daño y Curar.
+  - **«Por compra»** en la tienda nueva (`146`): «Kit de sanador · Por compra 10» al lado de «Stock ∞» no se entiende (son los usos que trae cada kit).
+  - **«Tamaño: M»** en Editar ficha (`099`).
+  - **«asalto»**: los datos de los conjuros dicen «1 asalto» (15 veces, por ejemplo Escudo o Caída de pluma) y la app dice «ronda» en todas partes.
+- Qué debería pasar: cada palabra rara, explicada en el sitio o cambiada por una normal.
+- Propuesta: «VD» con enlace al glosario («Valor de desafío: lo peligrosa que es; VD 1/4 = poco»); quitar «SRD 5.2» del título («Texto del manual»); «archivo .json» → «archivo de la ficha (.json)» y «Copiar JSON» → «Copiar ficha como texto»; nombre de cada moneda al tocarla o como `title` («PO = piezas de oro»); «−/+» → «PG ±» o «Daño/Curar»; «Por compra» → «Unidades en cada compra»; «Tamaño: Mediano»; «asalto» → «ronda» en `data/spells.js`.
+- Prioridad: frecuencia 2 + olvido 2 + coste 3 = 7
+- Estado: pendiente
+
+### 161. Botones que dejan hacer algo que no se puede, y avisan después
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa:
+  - **Buscar conjuros** (`048`, `049`): al druida de nivel 5 (conjuros hasta nivel 3) le deja «Añadir» «Curar heridas en masa» (nivel 5) y «Curar» (nivel 6) sin decir nada. «Preparar» sí dice «hasta nivel 3».
+  - **Tienda del jugador** (`150`, `151`): «Comprar» está activo en la poción de 50 po aunque Vhaeryn tiene 23 po; al pulsarlo sale la ventana «Dinero insuficiente».
+- Qué debería pasar: que se vea antes de pulsar.
+- Propuesta: en Buscar conjuros, los de nivel mayor que el que puedes lanzar con la etiqueta «Aún no puedes lanzarlo (nivel 5)» y «Añadir» en gris o con aviso; en la tienda, «Comprar» en gris con «te faltan 27 po» debajo (se puede seguir regateando).
+- Prioridad: frecuencia 2 + olvido 2 + coste 3 = 7
+- Estado: pendiente
+
+### 162. La letra de los títulos del brujo y del druida cuesta de leer
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa: con el tema del brujo y del druida, el nombre del personaje y los títulos van en letra gótica: «Zyo» se lee «Ƶyo» y «Nyx» casi «Ɲyx» (`014`, `031`, `106`), y en el druida «Musgo», «Habilidades», «Rasgos y dotes», «Dotes», «Diario», «Dinero» y los títulos de todas las ventanas (`035`, `038`, `053`, `067`, `095`). Es el tema de Zyo, el personaje de Albert. Las demás clases usan letras normales.
+- Qué debería pasar: el nombre y los títulos se leen a la primera.
+- Propuesta: dejar la letra gótica solo en el título grande de la ficha (o en las tarjetas) y usar una con más contraste de formas para el nombre de la cabecera y los títulos de las ventanas; o una opción en Ajustes «Letra decorativa: sí/no».
+- Prioridad: frecuencia 3 + olvido 1 + coste 3 = 7
+- Estado: pendiente
+
+### 163. «Personaje», «Editar ficha» y «Copia de seguridad» cuestan de encontrar, y «Editar ficha» es enorme
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa: la página del personaje (retrato, historia, idiomas) solo se abre tocando el círculo del retrato; no tiene pestaña. Dentro de ella, y en «Editar ficha» y «Copia de seguridad», ninguna pestaña queda marcada (`098`, `099`, `100`), así que el novato no sabe dónde está ni cómo volver (solo con «Hecho»). En el móvil, el retrato vacío («Sin imagen») ocupa media pantalla. «Editar ficha» del druida de nivel 5 mide unos 22.000 px en el móvil (26 pantallas: cada arma, cada objeto y cada rasgo con todos sus campos abiertos), sin índice para saltar a una parte. La página Partida también es larga (el druida, 6.700 px; Zyo, 4.100 px) y no hay forma de saltar a Magia o a Rasgos.
+- Qué debería pasar: cada sección se encuentra sin saber el truco, y las páginas largas se recorren rápido.
+- Propuesta: una pestaña «Personaje» en la barra (o marcar «Partida» mientras estás dentro); en «Editar ficha», secciones plegables (Identidad, Características, Habilidades, Combate, Armas, Conjuros, Rasgos, Objetos, Competencias) cerradas salvo la primera; en Partida, una fila de saltos («Características · Armas · Magia · Rasgos») arriba o un botón «↑» para volver.
+- Prioridad: frecuencia 2 + olvido 2 + coste 2 = 6
+- Estado: pendiente
+
+### 164. Textos y campos cortados
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa (el guion detecta el primero; los demás se ven en las capturas):
+  - Visor de mapas: el título «Mapa: Bosque de Neverwi…» (`069`, `070`).
+  - Buscador de conjuros, Preparar y Libro: el texto de ayuda del buscador «Buscar por nombre (caste» (`048`, `051`, `110`, `111`).
+  - Objeto pergamino: tipo «Pergaminos de conj» (`062`).
+  - Criatura: el daño del ataque «1d6 + 3 contunden» (`088`).
+  - Editar ficha: «Bastón (canalizador c», «1d6 − 1 (1d8 − 1 a dos», «Pergamino de bola d», «Mapa: Bosque de Ne», «Ligera, escudos, armad», «Común y dos idiomas a» (`099`, entera).
+- Qué debería pasar: se lee el texto entero o, al menos, lo importante.
+- Propuesta: título del visor en dos líneas (`white-space: normal`); texto de ayuda «Buscar (español o inglés)»; tipo «Pergaminos»; en el móvil, el campo de daño de la criatura en su propia línea; en Editar ficha, nombre y daño a todo el ancho.
+- Prioridad: frecuencia 2 + olvido 1 + coste 3 = 6
+- Estado: pendiente
+
+### 165. Asistente de crear y subir de nivel: tres cosas que confunden
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa:
+  - **Paso «Datos»** (`003-crear-00-vacio`): además del nombre hay dos campos de texto, «Especie» («Humano, Elfo, Tiefling…») y «Trasfondo» («Acólito, Soldado…»), y luego hay pasos «Especie» y «Trasfondo» de verdad. El novato no sabe si tiene que escribirlos.
+  - **Paso «Conjuros» al subir de nivel** (`018`, `024`): pone «Trucos 2/2», pero en «Tus conjuros» salen 6 trucos (los de la especie y los de Iniciado en la magia mezclados), todos con su «×» para quitarlos, aunque el texto dice que los siempre preparados «no salen en la lista».
+  - **Cabecera de pasos**: en el móvil ocupa 3–4 líneas (unos 110 px) de etiquetas de 27 px que no se pueden tocar, y cambia de 6 a 10 pasos al elegir la clase (`003`–`013`). El resumen final del brujo habla del botón «Elegir invocaciones», que en la ficha se llama «Invocaciones» (`013`).
+- Qué debería pasar: claro qué hay que rellenar y qué cuenta en el límite.
+- Propuesta: quitar los campos «Especie» y «Trasfondo» del paso Datos (o esconderlos en «Especie o trasfondo propio»); en «Tus conjuros», separar «Elegidos por ti (cuentan)» de «Gratis por especie, subclase o dote (no cuentan)», sin «×» en los segundos; en el móvil, cabecera de pasos en una línea («Paso 3 de 10 · Trasfondo»); y el texto de `data/classes.js` con «Invocaciones».
+- Prioridad: frecuencia 2 + olvido 2 + coste 2 = 6
+- Estado: pendiente
+
+### 166. En forma salvaje, las características siguen siendo las del druida
+- Origen: Repaso con capturas
+- Tipo: Automatizar
+- Qué pasa: al transformarse en alce, la cabecera cambia la CA (16), la velocidad (50) y suma los PG temporales, pero la tarjeta «Características» de Partida sigue con FUE −1, DES +1 y CON +3 del druida (`093-partida-en-forma`). En 2024 se usan la FUE, la DES y la CON de la bestia (el alce tiene FUE 16, +3); lo dice el texto de la tarjeta de Forma salvaje en Criaturas, pero no donde se tira. Un novato tira Atletismo o una salvación de FUE con −1.
+- Qué debería pasar: mientras dura la forma, FUE, DES y CON (y sus salvaciones y habilidades) salen con los números de la bestia, o al menos con un aviso.
+- Propuesta: en Características, con forma activa, poner los valores de la bestia en FUE, DES y CON con la marca «del alce» (las salvaciones, con la competencia del druida si la tiene), o una franja «En forma de Alce: usa FUE +3, DES +0, CON +0».
+- Prioridad: frecuencia 1 + olvido 3 + coste 2 = 6
+- Estado: pendiente
+
+### 167. Detalles de coherencia entre ventanas y secciones
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa (cada uno, poca cosa; juntos hacen que cada ventana se use de una forma distinta):
+  - **Cerrar se llama distinto**: «Hecho» (Vida, Objetos, Dinero, Dotes, Diario), «Cerrar» (Ajustes, Compartir, Créditos), «Volver» (objeto, poción, mapa, Nuevo ataque) y «Cancelar»; algunas tienen dos a la vez («Volver» arriba y «Cancelar» abajo: `055`, `058`, `062`, `066`). «Invocaciones» tiene «Cancelar / Guardar» arriba (`104`) y «Estados y notas» del máster solo «Guardar» arriba, sin cancelar (`137`).
+  - **Botones que bajan de línea**: en las listas de conjuros, «Lanzar», «Añadir» o «Quitar» van a la derecha o debajo según el largo del nombre y las etiquetas («Alterar el propio aspecto», «Hablar con los animales», «Palabra de curación», «Crear o destruir agua», «Detectar magia»: `030`, `035`, `050`, `051`): la columna de botones queda desordenada.
+  - **La maestría sale dos veces** en cada arma del explorador y del pícaro: botón «Maestría: molestar» y etiqueta «Molestar (maestría)» (`032`, `036`).
+  - **Criaturas**: cada tarjeta, también las formas salvajes (que eres tú), lleva «QR para el máster» y «Editar» (`085`–`094`).
+  - **Diario**: «Nueva entrada» es un campo vacío sin etiqueta ni ejemplo (`097`).
+  - **Recibir del máster**: «¿No se lee? Pega el código» va escondido en un desplegable, aunque sin cámara (PC) es lo único que se puede hacer (`149`, `123`).
+  - **Personajes**: los círculos de la lista van vacíos, mientras que arriba sale la inicial (`029`).
+- Qué debería pasar: las ventanas se cierran igual y los botones están siempre en el mismo sitio.
+- Propuesta: «Hecho» arriba en las ventanas que solo se miran y «Guardar / Cancelar» abajo en las que se rellenan (sin «Volver» repetido); en las listas, el botón en una columna fija a la derecha y el nombre que haga salto de línea; quitar la etiqueta «(maestría)» de las propiedades si ya está el botón; «QR para el máster» dentro de «Editar» en las formas; etiqueta «Título» en Nueva entrada; el campo de pegar abierto cuando no hay cámara; la inicial en la lista de personajes.
+- Prioridad: frecuencia 2 + olvido 1 + coste 3 = 6
+- Estado: pendiente
+
+### 168. Máster en el móvil: el bestiario es una cajita
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa: en «Añadir NPC», la lista del bestiario es una caja con su propio scroll de unos 160 px dentro de la ventana, que también hace scroll: caben dos resultados y medio (`128`, `129`). Al elegir uno, la tarjeta elegida queda recortada por abajo (`130`). En la lista de combate, la cabecera fija (ronda, «Deshacer», «Siguiente turno», arreglo del n.º 151) tapa a medias la frase de ayuda de debajo (`134`).
+- Qué debería pasar: buscar y elegir monstruo con una sola mano y sin dos scrolls.
+- Propuesta: en el móvil, la lista de resultados sin altura máxima (la ventana ya hace scroll) o con 5–6 resultados; al elegir, plegar la lista y dejar solo «Elegido: Goblin esbirro · Cambiar». La frase de ayuda, encima de la cabecera fija o dentro de un «?».
+- Prioridad: frecuencia 2 + olvido 1 + coste 2 = 5
+- Estado: pendiente
+
+### 169. Contraste: el subtítulo de «Escanear QR» no se lee
+- Origen: Repaso con capturas
+- Tipo: Mejora
+- Qué pasa: el guion mide el contraste del texto con su fondo. Casi todo pasa, salvo:
+  - **«Con la cámara de este dispositivo»**, debajo de «Escanear QR» en «Añadir jugador» del máster: rojo oscuro sobre el botón rojo, 1,3:1 (1,2:1 en tema oscuro) (`122`). Es ilegible.
+  - Justos (por debajo de 4,5:1, lo recomendado): «Acción gastada ↺» del turno (4,3:1 y 4,4:1 según la clase, `080`, `115`) y la etiqueta «Ensangrentado» del máster (4,3:1, `136`).
+  - En el tema oscuro no hay más problemas medibles.
+- Qué debería pasar: todo el texto, al menos 4,5:1.
+- Propuesta: el subtítulo de los botones principales con `color: inherit` y algo de opacidad (o blanco al 85 %); oscurecer un poco el texto de «Gastada» y de «Ensangrentado».
+- Prioridad: frecuencia 1 + olvido 1 + coste 3 = 5
+- Estado: pendiente

@@ -26,12 +26,14 @@ async function abrir(opts = {}) {
   const ctx = await browser.newContext({
     serviceWorkers: 'block',
     viewport: opts.viewport || { width: 1280, height: 900 },
+    /* Más opciones del contexto (móvil, pantalla, movimiento reducido…), para los guiones que las necesiten */
+    ...(opts.contexto || {}),
   });
   await ctx.addInitScript(t => {
     try {
       localStorage.setItem('fichas-tips', t);
     } catch (e) {}
-  }, TIPS);
+  }, opts.tips || TIPS);
   const page = await ctx.newPage();
   const errores = [];
   const fuente = u => /fonts\.(googleapis|gstatic)\.com/.test(u || '');
