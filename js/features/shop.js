@@ -283,10 +283,12 @@ function viewShop(c) {
     .map(it => {
       const info = shInfo(it),
         out = it.q === 0,
-        st = it.q < 0 ? 'sin límite' : out ? 'agotado' : `quedan ${it.q}`;
+        st = it.q < 0 ? 'sin límite' : out ? 'agotado' : `quedan ${it.q}`,
+        /* Sin dinero para uno, «Comprar» sale apagado y dice cuánto falta (regatear sigue abierto) */
+        short = Math.max(0, it.p - totalCp(c));
       return `<div class="it"><div class="it-head"><span class="it-name">${esc(shName(it))}${(it.u || 1) > 1 ? ` <span class="tag">×${it.u}</span>` : ''}</span><b>${fmtCp(it.p)}</b></div>
         <div class="meta">${esc(CATN[info.cat] || '')} · ${st}${info.m ? ` · ${esc(info.m)}` : ''}</div>
-        <div class="btns">${shStack(it) && (it.q < 0 || it.q > 1) ? `<input class="inline-num shop-q" type="number" inputmode="numeric" min="1" ${it.q > 0 ? `max="${it.q}"` : ''} value="1" id="shq-${esc(it.id)}" aria-label="Cuántos compras" ${out ? 'disabled' : ''}>` : ''}<button class="b sm pri" data-act="sh-buy" data-id="${esc(it.id)}" ${out ? 'disabled' : ''}>Comprar</button><button class="b sm" data-act="sh-haggle" data-id="${esc(it.id)}" ${out ? 'disabled' : ''}>Regatear</button></div></div>`;
+        <div class="btns">${shStack(it) && (it.q < 0 || it.q > 1) ? `<input class="inline-num shop-q" type="number" inputmode="numeric" min="1" ${it.q > 0 ? `max="${it.q}"` : ''} value="1" id="shq-${esc(it.id)}" aria-label="Cuántos compras" ${out ? 'disabled' : ''}>` : ''}<button class="b sm pri" data-act="sh-buy" data-id="${esc(it.id)}" ${out || short ? 'disabled' : ''}>Comprar</button><button class="b sm" data-act="sh-haggle" data-id="${esc(it.id)}" ${out ? 'disabled' : ''}>Regatear</button>${short && !out ? `<small class="muted">Te faltan ${fmtCp(short)}</small>` : ''}</div></div>`;
     })
     .join('');
   const mine = c.equipment
@@ -392,7 +394,7 @@ function shRcptOpen(c) {
   SHX = { link };
   openModal(
     `<div class="wz-head"><h2>Recibo</h2><button class="b sm" data-act="close-modal">Cerrar</button></div>
-    <p class="hint">Enséñale este QR al máster para que su tienda se actualice (o exporta el archivo .json y pásaselo). Después te pasará la tienda actualizada para el siguiente.</p>
+    <p class="hint">Enséñale este QR al máster para que su tienda se actualice (o exporta el archivo y pásaselo). Después te pasará la tienda actualizada para el siguiente.</p>
     ${svg ? `<div class="qrbox">${svg}</div>` : ''}${link.length > QR_BIG ? '<p class="hint warn">El recibo es largo y el QR es muy denso: si no se lee, copia el código.</p>' : ''}
     <div class="btns" style="justify-content:center"><button class="b" data-act="sh-copy">Copiar código</button>${qrFileBtn('recibo', link.split('#recibo=')[1], `${sh.n} ${c.name || ''}`)}</div>
     <div class="diff">${sh.log.map(l => `<span>${l.t === 'b' ? 'Compras' : 'Vendes'} ${esc(l.name)}${l.q > 1 ? ` ×${l.q}` : ''}</span><b>${fmtCp(l.cp)}</b>`).join('')}</div>`,
@@ -410,7 +412,7 @@ function masterShops() {
     )
     .join('');
   return `<section class="card"><div class="card-head"><h2>Tiendas</h2><div class="btns"><button class="b pri" data-act="msh-new">Nueva tienda</button></div></div>
-    <p class="hint">Enseña el QR de la tienda a un jugador (o pásale su archivo .json). Cuando termine, escanea o importa su recibo: la tienda se actualiza y le pasas la versión nueva al siguiente.</p>
+    <p class="hint">Enseña el QR de la tienda a un jugador (o pásale su archivo). Cuando termine, escanea o importa su recibo: la tienda se actualiza y le pasas la versión nueva al siguiente.</p>
     ${list ? `<div class="list">${list}</div>` : '<p class="empty">Ninguna tienda todavía.</p>'}
     <div class="btns" style="margin-top:.8rem"><button class="b" data-act="m-scan">Escanear o importar recibo</button></div></section>`;
 }
@@ -419,7 +421,7 @@ function shopQrOpen(sh) {
     svg = qrSvg(link);
   openModal(
     `<div class="wz-head"><h2>${esc(sh.n)}</h2><button class="b sm" data-act="close-modal">Cerrar</button></div>
-    <p class="hint">El jugador lo escanea con la cámara del móvil o desde su app (⚙ Ajustes → Recibir del máster). Si usa portátil, exporta el archivo .json y pásaselo: lo importa en ese mismo sitio.</p>
+    <p class="hint">El jugador lo escanea con la cámara del móvil o desde su app (⚙ Ajustes → Recibir del máster). Si usa portátil, exporta el archivo y pásaselo: lo importa en ese mismo sitio.</p>
     ${svg ? `<div class="qrbox">${svg}</div>` : '<p class="hint warn">La tienda es demasiado grande para un QR. Quita objetos o acorta las descripciones.</p>'}
     ${svg && link.length > QR_BIG ? '<p class="hint warn">La tienda es grande y el QR es muy denso: puede costar leerlo. Quita objetos o acorta las descripciones.</p>' : ''}
     <div class="btns" style="justify-content:center">${qrFileBtn('tienda', link.split('#tienda=')[1], sh.n)}<button class="b" data-act="m-scan">Escanear o importar recibo</button></div>`,
@@ -465,7 +467,7 @@ function shEditHTML() {
       (
         it,
         i
-      ) => `<div class="shrow ${it.h ? 'hid' : ''}"><div class="shname"><b>${esc(shName(it))}</b>${it.h ? '<span class="tag">Oculto</span>' : ''}${shStack(it) ? `<label class="mf"><span>Por compra</span><input class="inline-num" type="number" inputmode="numeric" min="1" value="${it.u || 1}" data-she="u" data-i="${i}" aria-label="Unidades por compra"></label>` : ''}</div>
+      ) => `<div class="shrow ${it.h ? 'hid' : ''}"><div class="shname"><b>${esc(shName(it))}</b>${it.h ? '<span class="tag">Oculto</span>' : ''}${shStack(it) ? `<label class="mf"><span>Unidades por compra</span><input class="inline-num" type="number" inputmode="numeric" min="1" value="${it.u || 1}" data-she="u" data-i="${i}" aria-label="Unidades por compra"></label>` : ''}</div>
       <label class="mf"><span>Precio</span>${shPriceIn(`she-p${i}`, it.p, it.pc, `data-she="p" data-i="${i}"`)}</label>
       <label class="mf"><span>Stock</span><input class="inline-num" type="number" inputmode="numeric" min="0" value="${it.q < 0 ? '' : it.q}" placeholder="∞" data-she="q" data-i="${i}" aria-label="Stock (vacío = sin límite)"></label>
       <span class="btns shbtns"><button class="b sm" data-act="msh-hide" data-i="${i}" aria-pressed="${it.h ? 'true' : 'false'}">${it.h ? 'Mostrar' : 'Ocultar'}</button><button class="b sm" data-act="msh-rm" data-i="${i}" aria-label="Quitar ${esc(shName(it))}">×</button></span></div>`

@@ -84,7 +84,7 @@ Object.assign(A, {
   delchar: el => {
     const o = S.chars.find(x => x.id === el.dataset.id);
     openModal(
-      `<h2>¿Borrar a ${esc(o.name)}?</h2><p>Si te equivocas, puedes recuperarla con «Deshacer» mientras no cierres la app. Si quieres conservar una copia, exporta antes su JSON.</p><div class="btns"><button class="b" data-act="chars">Cancelar</button><button class="b bad" data-act="delchar-ok" data-id="${o.id}">Borrar</button></div>`
+      `<h2>¿Borrar a ${esc(o.name)}?</h2><p>Si te equivocas, puedes recuperarla con «Deshacer» mientras no cierres la app. Si quieres conservar una copia, descarga antes su archivo (Copia de seguridad).</p><div class="btns"><button class="b" data-act="chars">Cancelar</button><button class="b bad" data-act="delchar-ok" data-id="${o.id}">Borrar</button></div>`
     );
   },
   'delchar-ok': el => {
@@ -115,7 +115,7 @@ Object.assign(A, {
     const t = $('#imp-text').value.trim(),
       msg = $('#imp-msg');
     if (!t) {
-      msg.textContent = 'Pega primero el JSON de la ficha.';
+      msg.textContent = 'Pega primero el texto de la ficha.';
       return;
     }
     let data;
@@ -132,8 +132,8 @@ Object.assign(A, {
       data = JSON.parse(tt);
     } catch (e) {
       msg.textContent = /\}\s*$/.test(tt)
-        ? 'Ese texto no es JSON válido. Revisa que no se haya modificado.'
-        : 'El texto está cortado: le falta el final. Suele pasar al copiar y pegar fichas grandes. Descarga el archivo desde el otro dispositivo (Exportar → Descargar ficha) y usa «Elegir archivo .json».';
+        ? 'Ese texto no es una ficha válida. Revisa que no se haya cortado o cambiado.'
+        : 'El texto está cortado: le falta el final. Suele pasar al copiar y pegar fichas grandes. Descarga el archivo desde el otro dispositivo (Exportar → Descargar ficha) y usa «Elegir archivo».';
       return;
     }
     const arr = Array.isArray(data) ? data : Array.isArray(data.chars) ? data.chars : [data];

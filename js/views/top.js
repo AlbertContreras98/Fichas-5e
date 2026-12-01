@@ -12,12 +12,12 @@ function slotLine(c) {
   c.slots.forEach((x, i) => {
     if (x.total > 0)
       parts.push(
-        `<span class="sl" title="Espacios de nivel ${i + 1}">${pips('slot', i, x.total, x.total - x.used)}</span>`
+        `<span class="sl" title="Espacios de nivel ${i + 1}"><small>Nv ${i + 1}</small>${pips('slot', i, x.total, x.total - x.used)}</span>`
       );
   });
   if (c.pact.total > 0)
     parts.push(
-      `<span class="sl" title="Espacios de pacto (nivel ${c.pact.level})">${pips('pact', 0, c.pact.total, c.pact.total - c.pact.used)}</span>`
+      `<span class="sl" title="Espacios de pacto (nivel ${c.pact.level})"><small>Pacto (nv ${c.pact.level})</small>${pips('pact', 0, c.pact.total, c.pact.total - c.pact.used)}</span>`
     );
   /* Sin espacios de conjuro: atajo con los rasgos de usos limitados (furia, tomar aliento…), máx. 3 */
   if (!parts.length)
@@ -126,6 +126,7 @@ function renderTop() {
       ['combat', 'Combate'],
       ['crea', 'Criaturas'],
       ...(c.shop ? [['shop', 'Tienda']] : []),
+      ['pj', 'Personaje'],
     ]
       .map(
         ([t, n]) =>

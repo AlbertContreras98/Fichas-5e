@@ -12,7 +12,23 @@ const chk = (l, p, v) =>
   `<label class="chk"><input type="checkbox" id="${pid(p)}" data-path="${p}" data-bool="1" ${v ? 'checked' : ''}> ${l}</label>`;
 const del = (list, i) =>
   `<button class="b sm bad" data-act="del" data-list="${list}" data-i="${i}">Quitar</button>`;
+/* Secciones de «Editar ficha» abiertas (por título); al principio, solo Identidad (n.º 163) */
+const EDOPEN = new Set(['Identidad']);
 function viewEdit(c) {
+  return viewEditRaw(c)
+    .replace(
+      /<section class="card"><div class="card-head"><h2>([^<]+)<\/h2>/g,
+      (m, t) =>
+        `<details class="card edsec" data-sec="${t}" ${EDOPEN.has(t) ? 'open' : ''}><summary class="edsum"><h2>${t}</h2></summary><div class="card-head">`
+    )
+    .replace(
+      /<section class="card"><h2>([^<]+)<\/h2>/g,
+      (m, t) =>
+        `<details class="card edsec" data-sec="${t}" ${EDOPEN.has(t) ? 'open' : ''}><summary class="edsum"><h2>${t}</h2></summary>`
+    )
+    .replace(/<\/section>/g, '</details>');
+}
+function viewEditRaw(c) {
   const ab = [['', 'Ninguna'], ...ABIL.map(a => [a[0], a[2]])];
   const def = defOf(c);
   const subOpts = def
@@ -24,6 +40,7 @@ function viewEdit(c) {
   ];
   return `<div class="ed">
   <div class="ed-head"><h2>Editar ficha</h2><button class="b pri" data-act="tab" data-t="pj">Hecho</button></div>
+  <p class="hint">Toca el título de cada sección para abrirla o cerrarla.</p>
   <section class="card"><h2>Identidad</h2><div class="grid">
     ${inp('Nombre', 'name', c.name)}
     ${sel('Especie', 'speciesKey', c.speciesKey, [['', 'Otra (escribe abajo)'], ...Object.entries(SPEC).map(([k, d]) => [k, d.n])], { rr: 1 })}
@@ -52,7 +69,20 @@ function viewEdit(c) {
     )
   ).join('')}</div></section>
   <section class="card"><h2>Combate</h2><div class="grid">
-    ${armorAuto(c) ? `<label class="f"><span>CA (calculada)</span><input value="${acBase(c)}" readonly title="Se calcula con la armadura y el escudo que llevas puestos"></label>${inp('Otros bonificadores a la CA', 'acBonus', c.acBonus || 0, { num: 1 })}` : inp('CA', 'ac', c.ac, { num: 1 })}${inp('Velocidad (pies)', 'speedFt', c.speedFt, { num: 1 })}${inp('Tamaño', 'size', c.size)}${inp('Extra a iniciativa', 'initiativeBonus', c.initiativeBonus, { num: 1 })}
+    ${armorAuto(c) ? `<label class="f"><span>CA (calculada)</span><input value="${acBase(c)}" readonly title="Se calcula con la armadura y el escudo que llevas puestos"></label>${inp('Otros bonificadores a la CA', 'acBonus', c.acBonus || 0, { num: 1 })}` : inp('CA', 'ac', c.ac, { num: 1 })}${inp('Velocidad (pies)', 'speedFt', c.speedFt, { num: 1 })}${sel(
+      'Tamaño',
+      'size',
+      c.size,
+      [
+        ...(['D', 'P', 'M', 'G', 'E', 'Gi'].includes(c.size) ? [] : [[c.size || '', c.size || '—']]),
+        ['D', 'Diminuto'],
+        ['P', 'Pequeño'],
+        ['M', 'Mediano'],
+        ['G', 'Grande'],
+        ['E', 'Enorme'],
+        ['Gi', 'Gigantesco'],
+      ]
+    )}${inp('Extra a iniciativa', 'initiativeBonus', c.initiativeBonus, { num: 1 })}
     ${inp('PG máximos', 'hp.max', c.hp.max, { num: 1 })}${inp('PG actuales', 'hp.current', c.hp.current, { num: 1 })}${inp('Dado de golpe', 'hitDice.die', c.hitDice.die, { ph: 'd8' })}${inp('Nº dados de golpe', 'hitDice.total', c.hitDice.total, { num: 1 })}
   </div></section>
   <section class="card"><h2>Armas y ataques</h2><p class="hint">Si el arma usa munición (arco, ballesta…), enlázala a un objeto de munición del inventario y en la partida podrás descontarla con un toque.</p><div class="stack">${c.attacks

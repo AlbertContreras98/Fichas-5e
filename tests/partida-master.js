@@ -93,6 +93,8 @@ async function compMaster(m, donde, { recarga = false } = {}) {
   await b.cerrarModal(m.page);
   const a = await mst(m.page);
   const g = JSON.parse((await m.page.evaluate(() => localStorage.getItem('fichas-master'))) || '{}');
+  /* «seen» solo dice si ya salió el aviso del modo máster (n.º 156) */
+  delete g.seen;
   const d0 = b.difs(sinT({ on: a.on, cur: a.cur, camps: a.camps }), sinT(g));
   if (d0.length) b.fallo(D, `lo guardado no es lo que se ve: ${d0.join('; ')}`);
   await m.page.reload();

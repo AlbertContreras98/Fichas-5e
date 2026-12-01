@@ -153,7 +153,13 @@ function viewPlay(c) {
     sub = subOf(c);
   const irow = (lbl, val, desc) =>
     `<details class="inforow"><summary><span>${esc(lbl)}</span><b>${esc(val)}</b></summary><p class="hint">${esc(desc)}</p></details>`;
-  const abil = `<section class="card"><h2>Características</h2><div class="abil">${ABIL.map(
+  /* En otra forma (Forma salvaje, Polimorfar), FUE, DES y CON son las de la bestia (n.º 166) */
+  const fm0 = formOf(c),
+    fb = fm0 && fm0.cat && BEASTS.find(z => z.id === fm0.cat),
+    formBar = fb
+      ? `<p class="hint warn">En forma de <b>${esc(fm0.name || fb.n)}</b>, para FUE, DES y CON usa las de la bestia: ${['FUE', 'DES', 'CON'].map((n, i) => `${n} <b>${sgn(Math.floor((fb.ab[i] - 10) / 2))}</b>`).join(' · ')}${fm0.via === 'wild' ? ' (sus salvaciones, con tu competencia si la tienes). INT, SAB y CAR siguen siendo las tuyas.' : '. Polimorfar también cambia INT, SAB y CAR por las de la bestia.'}</p>`
+      : '';
+  const abil = `<section class="card"><h2>Características</h2>${formBar}<div class="abil">${ABIL.map(
     ([k, l]) => `<button class="ab" data-act="gloss" data-k="abil:${k}"><span class="lbl">${l}</span>
       <span class="mod">${sgn(M(c, k))}</span><span class="sc">${c.abilities[k]}</span>
       <span class="sv ${c.saveProf.includes(k) ? 'p' : ''}">Salv. ${sgn(saveB(c, k) + d20Pen(c))}</span></button>`
@@ -169,9 +175,11 @@ function viewPlay(c) {
     <p class="hint" style="margin-top:.5rem">Toca una habilidad para ver para qué sirve y qué tirar. ${term('● competente · ◆ pericia', 'prof')} · ${term('Ventaja y desventaja', 'adv')}</p></section>`;
   const atkBadges = a =>
     `<span class="badge">${sgn(+a.atk || 0)}</span>${a.dmg ? `<span class="badge">${esc(a.dmg)}</span>` : ''}`;
+  /* La maestría ya tiene su botón en cada arma: no se repite como etiqueta (n.º 167) */
+  const wTerms = notes => weaponTerms(notes).filter(w => !/\(maestría\)/.test(w[1]));
   const atkChips = notes =>
-    weaponTerms(notes).length
-      ? `<div class="chips" style="margin-top:.3rem">${weaponTerms(notes)
+    wTerms(notes).length
+      ? `<div class="chips" style="margin-top:.3rem">${wTerms(notes)
           .map(w => `<button class="chip" data-act="gloss" data-k="wp:${w[0]}">${esc(w[1])}</button>`)
           .join('')}</div>`
       : '';
@@ -322,7 +330,15 @@ function viewPlay(c) {
       ? `<div class="list">${tl.map(x => toolDetail(c, x)).join('')}</div><p class="hint" style="margin-top:.5rem">Al usar una herramienta tiras 1d20 + ese bonificador contra la CD. Si además eres competente en una habilidad que encaje con la prueba (el máster decide cuál), tiras con ventaja.</p>`
       : '<p class="empty">Sin herramientas.</p>'
   }</section>`;
-  return `<div class="cols play"><div class="col">${abil}${sk}</div><div class="col">${atk}${arm}${tools}</div><div class="col">${mag}${feats}</div></div>`;
+  /* Saltos a las secciones: la página es larga en el móvil (n.º 163) */
+  const jumps = ['Características', 'Habilidades', 'Armas y ataques', mag ? 'Magia' : '', 'Rasgos y dotes']
+    .filter(Boolean)
+    .map(
+      t =>
+        `<button class="chip" data-act="jump" data-k="${t}">${t === 'Armas y ataques' ? 'Armas' : t === 'Rasgos y dotes' ? 'Rasgos' : t}</button>`
+    )
+    .join('');
+  return `<nav class="jumps" aria-label="Ir a una sección">${jumps}</nav><div class="cols play"><div class="col">${abil}${sk}</div><div class="col">${atk}${arm}${tools}</div><div class="col">${mag}${feats}</div></div>`;
 }
 function slotOptions(c, L) {
   const o = [];
@@ -688,6 +704,6 @@ function atkSheet(i) {
       }
       ${ammo.length ? f('Munición', `<select id="at-ammo"><option value="">Ninguna</option>${ammo.map(e => `<option value="${e.id}" ${a.ammo === e.id ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select>`, 'wide') : ''}
     </div>
-    <div class="btns"><button class="b pri" data-act="atk-save" data-i="${i}">Guardar</button><button class="b" data-act="close-modal">Cancelar</button>${i >= 0 ? `<button class="b bad" data-act="atk-delask" data-i="${i}" style="margin-left:auto">Borrar</button>` : ''}</div>`);
+    <div class="btns"><button class="b pri" data-act="atk-save" data-i="${i}">Guardar</button>${i >= 0 ? `<button class="b bad" data-act="atk-delask" data-i="${i}" style="margin-left:auto">Borrar</button>` : ''}</div>`);
   if (i < 0) $('#at-name').focus();
 }

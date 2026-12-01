@@ -126,12 +126,14 @@ function spResultsHTML() {
     list
       .map(s => {
         const have = mine.has(s.id),
-          open = P.open === s.id;
+          open = P.open === s.id,
+          /* Aún no lo puede lanzar: se dice antes de añadirlo (n.º 161) */
+          tooHigh = !have && P.target === 'edit' && P.canMax != null && s.l > P.canMax;
         return `<div class="sp-row"><div class="it-head"><button class="b sm" data-act="sp-det" data-id="${s.id}" aria-expanded="${open}" style="border:0;padding:0;background:none;text-align:left;flex:1 1 auto;min-width:0;display:block">
         <span class="it-name">${esc(s.n)}</span>${s.k ? '<span class="tag">C</span>' : ''}${s.ri ? '<span class="tag">R</span>' : ''} <span class="en">${esc(s.en)}</span>
         <span class="meta" style="display:block">${s.l === 0 ? 'Truco' : 'Nivel ' + s.l} · ${esc(s.s)} · ${esc(TIME[s.t] || s.t)} · ${esc(s.r)} · ${esc(s.d)}</span></button>
-      <button class="b sm ${have ? 'bad' : 'pri'}" data-act="sp-tog" data-id="${s.id}">${have ? 'Quitar' : 'Añadir'}</button></div>
-      ${open ? `<div class="sp-det"><div class="lang">Texto del SRD 5.2</div>${esc(s.de)}${s.hl ? '\n\nA niveles superiores: ' + esc(s.hl) : ''}${s.m ? `\n\nMaterial: ${esc(s.m)}` : ''}\n\nClases: ${s.c.map(k => (CL[k] ? CL[k].n : k)).join(', ')}</div>` : ''}</div>`;
+      <button class="b sm ${have ? 'bad' : tooHigh ? '' : 'pri'}" data-act="sp-tog" data-id="${s.id}" ${tooHigh ? `title="Aún no puedes lanzar conjuros de nivel ${s.l}"` : ''}>${have ? 'Quitar' : 'Añadir'}</button></div>${tooHigh ? `<p class="hint warn" style="margin:.1rem 0 .3rem">Aún no puedes lanzarlo: tus espacios llegan hasta nivel ${P.canMax}.</p>` : ''}
+      ${open ? `<div class="sp-det"><div class="lang">Texto del manual (reglas de 2024)</div>${esc(s.de)}${s.hl ? '\n\nA niveles superiores: ' + esc(s.hl) : ''}${s.m ? `\n\nMaterial: ${esc(s.m)}` : ''}\n\nClases: ${s.c.map(k => (CL[k] ? CL[k].n : k)).join(', ')}</div>` : ''}</div>`;
       })
       .join('')
   );
@@ -144,7 +146,7 @@ function spPickerHTML() {
       .filter(l => P.max == null || l <= P.max)
       .map(l => [String(l), 'Nivel ' + l]),
   ];
-  return `<div class="sp-tools"><input type="search" id="sp-q" placeholder="Buscar por nombre (castellano o inglés)" value="${esc(P.q)}" autocomplete="off">
+  return `<div class="sp-tools"><input type="search" id="sp-q" placeholder="Buscar (español o inglés)" value="${esc(P.q)}" autocomplete="off">
     <select id="sp-cls" aria-label="Clase">${CLASS_OPTS()
       .map(([k, n]) => `<option value="${k}" ${P.cls === k ? 'selected' : ''}>${n}</option>`)
       .join('')}</select>
@@ -205,7 +207,17 @@ function openSpellModal() {
   const c = C(),
     def = defOf(c),
     ca = casterOf(def, subOf(c));
-  P = { target: 'edit', q: '', lvl: '', cls: ca ? ca.list : '', open: '', list: c.spells, max: null };
+  P = {
+    target: 'edit',
+    q: '',
+    lvl: '',
+    cls: ca ? ca.list : '',
+    open: '',
+    list: c.spells,
+    max: null,
+    /* Nivel más alto que puede lanzar (para avisar en los demás) */
+    canMax: ca ? Math.max(maxSpellLevel(ca.type, c.level), c.pact.total ? c.pact.level : 0) : null,
+  };
   openModal(
     `<div class="wz-head"><h2>Buscar conjuros</h2><button class="b sm" data-act="sp-close">Hecho</button></div>
     <p class="hint">Añade o quita conjuros de la ficha de ${esc(c.name)}. Filtrado por defecto con la lista de tu clase.</p>

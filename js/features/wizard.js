@@ -330,9 +330,8 @@ function wizBody(step) {
     <div class="f"><span>Clase</span><select id="wz-class">${[['', '—'], ...Object.entries(CL).map(([k, d]) => [k, d.n])].map(([k, n]) => `<option value="${k}" ${W.classKey === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>`;
     case 'basics':
       return `<div class="grid">
-    <label class="f"><span>Nombre</span><input id="wz-name" value="${esc(W.name)}" autocomplete="off"></label>
-    <label class="f"><span>Especie</span><input id="wz-species" value="${esc(W.species)}" placeholder="Humano, Elfo, Tiefling…"></label>
-    <label class="f"><span>Trasfondo</span><input id="wz-background" value="${esc(W.background)}" placeholder="Acólito, Soldado…"></label></div>
+    <label class="f"><span>Nombre</span><input id="wz-name" value="${esc(W.name)}" autocomplete="off"></label></div>
+    <p class="hint">La especie y el trasfondo se eligen en sus propios pasos, más adelante.</p>
     <h3>Clase</h3><div class="choice">${Object.entries(CL)
       .map(
         ([k, d]) =>
@@ -634,9 +633,18 @@ function wizBody(step) {
         ...alwaysIds(W.classKey, '', 1, L),
         ...(W.subKey ? alwaysIds('', W.subKey, 1, L) : []),
       ];
-      const mine = W.spells.length
-        ? `<div class="mine">${W.spells.map((s, i) => `<span class="chip">${esc(s.name)} <small>${+s.level ? 'N' + s.level : 'truco'}</small> <button class="b sm" style="padding:0 .3rem;border:0;background:none" data-act="wz-sp-del" data-i="${i}" aria-label="Quitar ${esc(s.name)}">×</button></span>`).join('')}</div>`
-        : '<p class="empty">Ningún conjuro todavía.</p>';
+      /* Los elegidos (cuentan en el límite) y los que da gratis la especie, la subclase o una dote (no cuentan) */
+      const chip = (s, i, x) =>
+        `<span class="chip">${esc(s.name)} <small>${+s.level ? 'N' + s.level : 'truco'}</small>${x ? ` <button class="b sm" style="padding:0 .3rem;border:0;background:none" data-act="wz-sp-del" data-i="${i}" aria-label="Quitar ${esc(s.name)}">×</button>` : ''}</span>`;
+      const own = W.spells.map((s, i) => [s, i]).filter(([s]) => !s.src),
+        free = W.spells.map((s, i) => [s, i]).filter(([s]) => s.src);
+      const mine =
+        (own.length
+          ? `<div class="mine">${own.map(([s, i]) => chip(s, i, true)).join('')}</div>`
+          : '<p class="empty">Ningún conjuro elegido todavía.</p>') +
+        (free.length
+          ? `<p class="hint">Gratis (de la especie, la subclase o una dote; no cuentan en el límite):</p><div class="mine">${free.map(([s, i]) => chip(s, i, false)).join('')}</div>`
+          : '');
       return `<p id="wz-counts">${countsHTML(l)}</p>
       <p class="hint">${l.ca.type === 'pact' ? 'Los brujos pueden cambiar un conjuro preparado al subir de nivel.' : 'Puedes cambiar conjuros preparados según las reglas de tu clase.'} Los conjuros que siempre tienes preparados (de clase, subclase o especie) se añaden solos al confirmar, no cuentan en el límite y no salen en la lista.</p>
       <h3>Tus conjuros</h3><div id="wz-mine">${mine}</div><h3>Añadir</h3>${spPickerHTML()}`;
@@ -816,7 +824,7 @@ function renderWizard() {
   const [key, label] = st[W.step];
   const title = W.mode === 'create' ? 'Crear personaje' : `Subir a nivel ${W.L}`;
   const ok = wizValid(key);
-  const html = `<div class="wz-head"><div><h2>${title}</h2><div class="steps">${st.map((s, i) => `<span class="${i === W.step ? 'on' : i < W.step ? 'done' : ''}">${s[1]}</span>`).join('')}</div></div><button class="b sm" data-act="wz-cancel">Cancelar</button></div>
+  const html = `<div class="wz-head"><div><h2>${title}</h2><div class="steps"><small class="stepn">Paso ${W.step + 1} de ${st.length}</small>${st.map((s, i) => `<span class="${i === W.step ? 'on' : i < W.step ? 'done' : ''}">${s[1]}</span>`).join('')}</div></div><button class="b sm" data-act="wz-cancel">Cancelar</button></div>
     <div class="wz-body" id="wz-body">${wizBody(key)}</div>
     <div class="wz-foot"><button class="b" data-act="wz-back" ${W.step ? '' : 'disabled'}>Atrás</button>
       <span class="hint" style="margin:0;align-self:center">${ok ? '' : esc(STEP_HELP[key] || '')}</span>

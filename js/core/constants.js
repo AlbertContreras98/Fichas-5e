@@ -97,7 +97,7 @@ const CATS = [
   ['armadura', 'Armaduras y escudos'],
   ['municion', 'Munición'],
   ['pocion', 'Pociones'],
-  ['pergamino', 'Pergaminos de conjuro'],
+  ['pergamino', 'Pergaminos'],
   ['comida', 'Comida y bebida'],
   ['consumible', 'Consumibles'],
   ['herramienta', 'Herramientas'],

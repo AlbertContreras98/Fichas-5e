@@ -637,6 +637,17 @@ addEventListener('storage', e => {
 });
 addEventListener('resize', tourPlace);
 addEventListener('scroll', tourPlace, true);
+/* Secciones plegables de «Editar ficha»: se recuerda cuáles están abiertas */
+document.addEventListener(
+  'toggle',
+  e => {
+    const d = e.target;
+    if (!d.matches || !d.matches('details.edsec')) return;
+    if (d.open) EDOPEN.add(d.dataset.sec);
+    else EDOPEN.delete(d.dataset.sec);
+  },
+  true
+);
 document.addEventListener(
   'click',
   e => {

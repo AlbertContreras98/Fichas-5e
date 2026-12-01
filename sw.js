@@ -1,5 +1,5 @@
 // Sube VERSION cada vez que cambies la app para que los dispositivos descarguen la nueva.
-const VERSION = 'fichas-v106';
+const VERSION = 'fichas-v108';
 const SHELL = [
   './',
   'index.html',

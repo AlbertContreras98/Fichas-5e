@@ -1,4 +1,4 @@
-/* Conjuros propios: crearlos y editarlos desde la tarjeta de Magia, y exportarlos o importarlos en un archivo .json. */
+/* Conjuros propios: crearlos y editarlos desde la tarjeta de Magia, y exportarlos o importarlos en un archivo. */
 'use strict';
 
 const CS_TIMES = [
@@ -227,9 +227,9 @@ function csExportOpen() {
     );
     return;
   }
-  openModal(`<h2>Exportar mis conjuros</h2><p class="hint">Marca los que quieras pasar. Se descarga un archivo .json que tus compañeros importan con «Importar conjuros».</p>
+  openModal(`<h2>Exportar mis conjuros</h2><p class="hint">Marca los que quieras pasar. Se descarga un archivo que tus compañeros importan con «Importar conjuros».</p>
     <div class="stack">${own.map(([sp, i]) => `<label class="chk"><input type="checkbox" data-csx="${i}" checked> ${esc(sp.name)} <small>(${+sp.level ? `nivel ${sp.level}` : 'truco'})</small></label>`).join('')}</div>
-    <div class="btns"><button class="b pri" data-act="cs-exp-ok">Exportar archivo .json</button><button class="b" data-act="close-modal">Cancelar</button></div>`);
+    <div class="btns"><button class="b pri" data-act="cs-exp-ok">Descargar archivo</button><button class="b" data-act="close-modal">Cancelar</button></div>`);
 }
 function csExport() {
   const c = C(),

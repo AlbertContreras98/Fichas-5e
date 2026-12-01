@@ -1,14 +1,23 @@
 /* Avisos (toasts), ventanas modales y estado compartido de la interfaz. */
 'use strict';
 
+/* Alto de los avisos, para que en el móvil la ventana abierta les deje sitio arriba (n.º 156) */
+new MutationObserver(() => {
+  const box = document.getElementById('toasts');
+  document.documentElement.style.setProperty(
+    '--toasth',
+    box && box.children.length ? box.offsetHeight + 12 + 'px' : '0px'
+  );
+}).observe(document.getElementById('toasts'), { childList: true });
 function toast(html, keep) {
   const t = document.createElement('div');
   t.className = 'toast';
   t.innerHTML = html + '<button class="x" data-act="close-toast" aria-label="Cerrar">×</button>';
   const box = $('#toasts');
   box.prepend(t);
-  while (box.children.length > 3) box.lastChild.remove();
-  setTimeout(() => t.remove(), keep ? 30000 : 7000);
+  while (box.children.length > 2) box.lastChild.remove();
+  /* Los avisos sin botones duran menos */
+  setTimeout(() => t.remove(), keep ? 30000 : /data-act="(?!close-toast)/.test(html) ? 9000 : 5000);
 }
 function openModal(h, big) {
   const m = $('#modal');

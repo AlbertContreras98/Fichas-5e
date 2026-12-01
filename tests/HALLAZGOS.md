@@ -1626,7 +1626,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: que se lea de un vistazo, como en los rasgos.
 - Propuesta: una etiqueta corta delante de cada grupo, con el mismo estilo que los rasgos: «Nv 1 ◆◆◆◆ · Nv 2 ◆◆◆ · Nv 3 ◆◆»; para el brujo, «Pacto (nv 1) ◆».
 - Prioridad: frecuencia 3 + olvido 2 + coste 3 = 8
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): cada grupo de rombos de la cabecera lleva su etiqueta: «Nv 1 ◆◆◆◆ · Nv 2 ◆◆◆», y «Pacto (nv 2) ◆◆» en el brujo.
 
 ### 156. En el móvil, los avisos tapan la parte de abajo de las ventanas y los botones
 - Origen: Repaso con capturas
@@ -1641,7 +1641,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: los avisos no tapan lo que hay que tocar a continuación.
 - Propuesta: con una ventana abierta en el móvil, sacar los avisos arriba (debajo de la cabecera) o dentro de la propia ventana; o dejar abajo un hueco del alto del aviso. Que los avisos sin botones duren menos, que no se apilen más de dos y que «Modo máster» solo salga la primera vez.
 - Prioridad: frecuencia 3 + olvido 2 + coste 2 = 7
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): en el móvil, con una ventana abierta, los avisos salen arriba y la ventana se encoge para dejarles sitio (no tapan sus botones). Los avisos sin botones duran 5 s, como mucho se ven 2 a la vez y «Modo máster» solo sale la primera vez. Sin ventana abierta siguen abajo (se quitan solos o con la «×»).
 
 ### 157. En el móvil, muchos botones y enlaces son demasiado pequeños para el dedo
 - Origen: Repaso con capturas
@@ -1655,7 +1655,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: que todo lo que se toca durante la partida tenga al menos 40–44 px de zona táctil.
 - Propuesta: en `@media (pointer: coarse)`, subir `.b.sm`, `.chip`, `.pip`, `.lnk`, `.term`, `summary` y `.toast .x` a `min-height: 40px` (o ampliar solo la zona táctil con `padding` o un `::after` transparente, para no cambiar el dibujo); casillas de 20–22 px; separar la «×» de quitar de los PG en el máster.
 - Prioridad: frecuencia 3 + olvido 2 + coste 2 = 7
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): en pantallas táctiles, los botones pequeños, las fichas, la «×» de los avisos y la «×» del máster miden al menos 40 px; enlaces del glosario y desplegables con más zona; rombos con zona táctil ampliada; casillas de 22 px.
 
 ### 158. Objetos: la barra del cinturón tapa la lista, y lo que va en el cinturón no sale en ella
 - Origen: Repaso con capturas
@@ -1664,7 +1664,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: la barra no tapa nada y cada cosa se encuentra donde se busca.
 - Propuesta: dejar debajo de la lista un hueco del alto de la barra (`padding-bottom`); poner la frase del cinturón arriba, o mostrar en cada categoría una fila «En el cinturón: 6 pociones ›» que abra lo mismo que la barra. Peso con `toLocaleString('es-ES')`.
 - Prioridad: frecuencia 2 + olvido 2 + coste 3 = 7
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): Objetos dice arriba qué hay en el cinturón (con cantidades) y deja un hueco al final para que la barra no tape la última fila; el peso sale con coma decimal.
 
 ### 159. Máster en el móvil: la barra de pestañas no cabe con 4 jugadores
 - Origen: Repaso con capturas
@@ -1673,7 +1673,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: se ve que hay más jugadores y se llega a ellos sin adivinar.
 - Propuesta: en el móvil, separar la fila de los jugadores de la de «Combate · Tiendas» (o poner los jugadores en un desplegable «Jugadores ▾»), o dar a la barra un degradado en el borde y desplazarla sola hasta la pestaña activa (`scrollIntoView({inline: 'nearest'})`). Cabecera siempre con la misma colocación.
 - Prioridad: frecuencia 2 + olvido 2 + coste 3 = 7
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): en el máster, la barra de pestañas se difumina por la derecha cuando hay más y se desplaza sola hasta la pestaña elegida; la cabecera mantiene la colocación.
 
 ### 160. Palabras que un novato no entiende
 - Origen: Repaso con capturas
@@ -1690,7 +1690,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: cada palabra rara, explicada en el sitio o cambiada por una normal.
 - Propuesta: «VD» con enlace al glosario («Valor de desafío: lo peligrosa que es; VD 1/4 = poco»); quitar «SRD 5.2» del título («Texto del manual»); «archivo .json» → «archivo de la ficha (.json)» y «Copiar JSON» → «Copiar ficha como texto»; nombre de cada moneda al tocarla o como `title` («PO = piezas de oro»); «−/+» → «PG ±» o «Daño/Curar»; «Por compra» → «Unidades en cada compra»; «Tamaño: Mediano»; «asalto» → «ronda» en `data/spells.js`.
 - Prioridad: frecuencia 2 + olvido 2 + coste 3 = 7
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): «VD» con explicación en el glosario (bestiario, criaturas, añadir NPC); «Texto del manual (reglas de 2024)»; «JSON» cambiado por archivo o texto de la ficha; monedas con su nombre y una explicación; «Daño/Curar» en el máster; «Unidades por compra»; Tamaño con nombres completos; «asalto» → «ronda» en los conjuros.
 
 ### 161. Botones que dejan hacer algo que no se puede, y avisan después
 - Origen: Repaso con capturas
@@ -1701,7 +1701,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: que se vea antes de pulsar.
 - Propuesta: en Buscar conjuros, los de nivel mayor que el que puedes lanzar con la etiqueta «Aún no puedes lanzarlo (nivel 5)» y «Añadir» en gris o con aviso; en la tienda, «Comprar» en gris con «te faltan 27 po» debajo (se puede seguir regateando).
 - Prioridad: frecuencia 2 + olvido 2 + coste 3 = 7
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): Buscar conjuros avisa en los que aún no puedes lanzar («tus espacios llegan hasta nivel 3»); en la tienda, «Comprar» sale apagado si no te llega para uno, con «Te faltan…» (regatear sigue abierto).
 
 ### 162. La letra de los títulos del brujo y del druida cuesta de leer
 - Origen: Repaso con capturas
@@ -1710,7 +1710,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: el nombre y los títulos se leen a la primera.
 - Propuesta: dejar la letra gótica solo en el título grande de la ficha (o en las tarjetas) y usar una con más contraste de formas para el nombre de la cabecera y los títulos de las ventanas; o una opción en Ajustes «Letra decorativa: sí/no».
 - Prioridad: frecuencia 3 + olvido 1 + coste 3 = 7
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): con el brujo y el druida, el nombre y los títulos usan una letra legible (Alegreya SC); la decorativa queda en los adornos.
 
 ### 163. «Personaje», «Editar ficha» y «Copia de seguridad» cuestan de encontrar, y «Editar ficha» es enorme
 - Origen: Repaso con capturas
@@ -1719,7 +1719,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: cada sección se encuentra sin saber el truco, y las páginas largas se recorren rápido.
 - Propuesta: una pestaña «Personaje» en la barra (o marcar «Partida» mientras estás dentro); en «Editar ficha», secciones plegables (Identidad, Características, Habilidades, Combate, Armas, Conjuros, Rasgos, Objetos, Competencias) cerradas salvo la primera; en Partida, una fila de saltos («Características · Armas · Magia · Rasgos») arriba o un botón «↑» para volver.
 - Prioridad: frecuencia 2 + olvido 2 + coste 2 = 6
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): pestaña «Personaje» en la barra (marcada también en Editar ficha y Copia de seguridad); «Editar ficha» con secciones plegables (solo Identidad abierta); Partida con saltos a Características, Habilidades, Armas, Magia y Rasgos; el retrato vacío ya no ocupa media pantalla.
 
 ### 164. Textos y campos cortados
 - Origen: Repaso con capturas
@@ -1733,7 +1733,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: se lee el texto entero o, al menos, lo importante.
 - Propuesta: título del visor en dos líneas (`white-space: normal`); texto de ayuda «Buscar (español o inglés)»; tipo «Pergaminos»; en el móvil, el campo de daño de la criatura en su propia línea; en Editar ficha, nombre y daño a todo el ancho.
 - Prioridad: frecuencia 2 + olvido 1 + coste 3 = 6
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): el título del visor de mapas salta de línea; «Buscar (español o inglés)»; tipo «Pergaminos»; en el móvil, el daño del ataque de una criatura en su propia línea y los campos de texto de Editar ficha a todo el ancho.
 
 ### 165. Asistente de crear y subir de nivel: tres cosas que confunden
 - Origen: Repaso con capturas
@@ -1745,7 +1745,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: claro qué hay que rellenar y qué cuenta en el límite.
 - Propuesta: quitar los campos «Especie» y «Trasfondo» del paso Datos (o esconderlos en «Especie o trasfondo propio»); en «Tus conjuros», separar «Elegidos por ti (cuentan)» de «Gratis por especie, subclase o dote (no cuentan)», sin «×» en los segundos; en el móvil, cabecera de pasos en una línea («Paso 3 de 10 · Trasfondo»); y el texto de `data/classes.js` con «Invocaciones».
 - Prioridad: frecuencia 2 + olvido 2 + coste 2 = 6
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): el paso Datos solo pide el nombre (la especie y el trasfondo tienen sus pasos); en «Tus conjuros» se separan los elegidos (con «×») de los gratis (sin «×», no cuentan); en el móvil la cabecera de pasos es una línea («Paso 3 de 10 · Trasfondo»); el texto habla de «Invocaciones».
 
 ### 166. En forma salvaje, las características siguen siendo las del druida
 - Origen: Repaso con capturas
@@ -1754,7 +1754,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: mientras dura la forma, FUE, DES y CON (y sus salvaciones y habilidades) salen con los números de la bestia, o al menos con un aviso.
 - Propuesta: en Características, con forma activa, poner los valores de la bestia en FUE, DES y CON con la marca «del alce» (las salvaciones, con la competencia del druida si la tiene), o una franja «En forma de Alce: usa FUE +3, DES +0, CON +0».
 - Prioridad: frecuencia 1 + olvido 3 + coste 2 = 6
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): en otra forma, Características avisa de que FUE, DES y CON son las de la bestia, con sus modificadores (y qué pasa con INT, SAB y CAR).
 
 ### 167. Detalles de coherencia entre ventanas y secciones
 - Origen: Repaso con capturas
@@ -1770,7 +1770,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: las ventanas se cierran igual y los botones están siempre en el mismo sitio.
 - Propuesta: «Hecho» arriba en las ventanas que solo se miran y «Guardar / Cancelar» abajo en las que se rellenan (sin «Volver» repetido); en las listas, el botón en una columna fija a la derecha y el nombre que haga salto de línea; quitar la etiqueta «(maestría)» de las propiedades si ya está el botón; «QR para el máster» dentro de «Editar» en las formas; etiqueta «Título» en Nueva entrada; el campo de pegar abierto cuando no hay cámara; la inicial en la lista de personajes.
 - Prioridad: frecuencia 2 + olvido 1 + coste 3 = 6
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): en parte: la ventana de un objeto y la de un ataque ya no tienen «Volver» y «Cancelar» a la vez; los botones de las listas de conjuros quedan en una columna a la derecha; la maestría ya no sale dos veces; las formas no tienen «QR para el máster»; «Nueva entrada» del diario con etiqueta y ejemplo; sin cámara, el campo de pegar el código sale abierto; la lista de personajes enseña la inicial. Unificar todos los nombres de cerrar («Hecho», «Cerrar»…) queda pendiente para otra vez.
 
 ### 168. Máster en el móvil: el bestiario es una cajita
 - Origen: Repaso con capturas
@@ -1779,7 +1779,7 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: buscar y elegir monstruo con una sola mano y sin dos scrolls.
 - Propuesta: en el móvil, la lista de resultados sin altura máxima (la ventana ya hace scroll) o con 5–6 resultados; al elegir, plegar la lista y dejar solo «Elegido: Goblin esbirro · Cambiar». La frase de ayuda, encima de la cabecera fija o dentro de un «?».
 - Prioridad: frecuencia 2 + olvido 1 + coste 2 = 5
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): en el móvil, el bestiario de «Añadir NPC» ya no es una cajita con scroll propio y al elegir se pliega («Elegido: … · Cambiar»); la cabecera fija del combate deja más sitio a la ayuda.
 
 ### 169. Contraste: el subtítulo de «Escanear QR» no se lee
 - Origen: Repaso con capturas
@@ -1791,4 +1791,4 @@ Las de los informes de detalle (`inventario-*.md`): Golpe arcano y Bebedor de vi
 - Qué debería pasar: todo el texto, al menos 4,5:1.
 - Propuesta: el subtítulo de los botones principales con `color: inherit` y algo de opacidad (o blanco al 85 %); oscurecer un poco el texto de «Gastada» y de «Ensangrentado».
 - Prioridad: frecuencia 1 + olvido 1 + coste 3 = 5
-- Estado: pendiente
+- Estado: arreglado (2026-12-01): el subtítulo de los botones principales («Con la cámara de este dispositivo») usa el color del botón; «Gastada» y «Ensangrentado» con más contraste.

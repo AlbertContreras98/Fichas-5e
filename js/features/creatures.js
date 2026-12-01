@@ -106,7 +106,7 @@ function creaCard(c, x) {
     else formBtn = `<button class="b pri" data-act="crea-transform" data-id="${x.id}">Transformarte</button>`;
   }
   return `<div class="compc ${active ? 'active' : ''}">
-    <div class="comp-top"><span><b>${esc(x.name || 'Sin nombre')}</b> <small>${esc(st.sub || kindLbl)}${isForm && x.cr ? ` · VD ${esc(x.cr)}` : ''}</small></span><span class="btns"><button class="b sm" data-act="crea-share" data-id="${x.id}">QR para el máster</button><button class="b sm" data-act="crea-edit" data-id="${x.id}">Editar</button></span></div>
+    <div class="comp-top"><span><b>${esc(x.name || 'Sin nombre')}</b> <small>${esc(st.sub || kindLbl)}${isForm && x.cr ? ` · VD ${esc(x.cr)}` : ''}</small></span><span class="btns">${isForm ? '' : `<button class="b sm" data-act="crea-share" data-id="${x.id}">QR para el máster</button>`}<button class="b sm" data-act="crea-edit" data-id="${x.id}">Editar</button></span></div>
     <div class="comp-stats"><span>CA <b>${esc(st.ac === '' || st.ac == null ? '—' : st.ac)}</b></span>${st.speed ? `<span>${esc(st.speed)}</span>` : ''}${isForm && st.hpMax ? `<span>PG de la bestia <b>${st.hpMax}</b></span>` : ''}${x.conc ? `<span>ligada a tu concentración</span>` : ''}</div>
     ${
       st.track
@@ -128,7 +128,7 @@ function viewCrea(c) {
     ? `<section class="card"><h2>${term('Forma salvaje', 'wildshape')}</h2>
     <div class="kv"><span>Usos</span><b>${f ? `${featLeft(f)} / ${f.uses.max}` : '—'}</b></div>
     <div class="kv"><span>Formas que puedes conocer</span><b>${ws.known}</b></div>
-    <div class="kv"><span>VD máximo</span><b>${ws.cr}${ws.fly ? '' : ' · sin velocidad de vuelo'}</b></div>
+    <div class="kv"><span>${term('VD', 'cr')} máximo</span><b>${ws.cr}${ws.fly ? '' : ' · sin velocidad de vuelo'}</b></div>
     <div class="kv"><span>Duración</span><b>${ws.hours} h</b></div>
     <div class="kv"><span>PG temporales al transformarte</span><b>${ws.temp}</b></div>
     ${ws.moon ? `<div class="kv"><span>CA mínima (Círculo de la Luna)</span><b>${13 + M(c, 'wis')}</b></div>` : ''}

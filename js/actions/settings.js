@@ -26,7 +26,7 @@ Object.assign(A, {
     <button class="b opt" data-act="open-edit"><span><b>Editar ficha</b><br><small>Características, habilidades, armas, conjuros, rasgos y objetos</small></span><span aria-hidden="true">›</span></button>
     <details class="setgrp"><summary class="b opt"><span><b>Máster</b><br><small>Modo máster, recibir del máster y compartir con él</small></span><span class="chev" aria-hidden="true">›</span></summary><div class="setgrp-in">
       <button class="b opt" data-act="master-on"><span><b>Cambiar a modo máster</b><br><small>Seguimiento de turnos, tiendas y características de tus jugadores</small></span><span aria-hidden="true">›</span></button>
-      <button class="b opt" data-act="p-scan"><span><b>Recibir del máster</b><br><small>Escanea su QR o importa su archivo .json (por ejemplo, una tienda)</small></span><span aria-hidden="true">›</span></button>
+      <button class="b opt" data-act="p-scan"><span><b>Recibir del máster</b><br><small>Escanea su QR o importa su archivo (por ejemplo, una tienda)</small></span><span aria-hidden="true">›</span></button>
       <button class="b opt" data-act="share-open"><span><b>Compartir con el máster</b><br><small>QR o archivo con tus características, CA y percepción pasiva</small></span><span aria-hidden="true">›</span></button>
     </div></details>
     ${themeRow}

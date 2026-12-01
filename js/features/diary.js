@@ -192,7 +192,7 @@ function crumbs(id) {
 }
 function dPrompt(title, val, act, id, extra) {
   openModal(
-    `<h2>${title}</h2><input class="dtitle" id="d-name" value="${esc(val)}" autocomplete="off"><div class="btns"><button class="b pri" data-act="${act}" data-id="${id || ''}" ${extra || ''}>Guardar</button><button class="b" data-act="d-cancel">Cancelar</button></div>`
+    `<h2>${title}</h2><label class="f"><span>Título</span><input class="dtitle" id="d-name" value="${esc(val)}" autocomplete="off" placeholder="${act === 'd-create' ? 'Por ejemplo: Sesión 3, El pueblo de Brezal' : ''}"></label><div class="btns"><button class="b pri" data-act="${act}" data-id="${id || ''}" ${extra || ''}>Guardar</button><button class="b" data-act="d-cancel">Cancelar</button></div>`
   );
   setTimeout(() => {
     const i = $('#d-name');

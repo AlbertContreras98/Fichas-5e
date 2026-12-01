@@ -909,6 +909,57 @@ textarea.notes {
   }
 }
 
+/* Con una ventana abierta en el móvil, los avisos salen arriba: abajo están los botones de la ventana (n.º 156) */
+@media (max-width: 700px) {
+  body:has(#modal:not([hidden])) #toasts {
+    bottom: auto;
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  /* …y la ventana se encoge para dejarles sitio arriba, sin quedar tapada */
+  #modal .sheet {
+    max-height: calc(88vh - var(--toasth, 0px));
+  }
+  #modal .sheet.big {
+    height: calc(88vh - var(--toasth, 0px));
+  }
+}
+/* Pantallas táctiles: zonas para el dedo de al menos ~40 px (n.º 157) */
+@media (pointer: coarse) {
+  .b.sm,
+  .chip,
+  .toast .x {
+    min-height: 40px;
+  }
+  .toast .x {
+    min-width: 40px;
+  }
+  .lnk,
+  .term,
+  summary {
+    padding-block: 0.45rem;
+  }
+  .pip {
+    position: relative;
+  }
+  .pip::after {
+    content: '';
+    position: absolute;
+    inset: -8px -2px;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 22px;
+    height: 22px;
+  }
+  .mrow > .b {
+    min-width: 40px;
+    margin-left: 0.3rem;
+  }
+}
+
 /* Asistente */
 .wz-head {
   display: flex;
@@ -1479,7 +1530,7 @@ button.tag {
 }
 .pill.used b {
   background: var(--line);
-  color: var(--muted);
+  color: var(--ink);
 }
 .pill-b {
   font: inherit;
@@ -1489,7 +1540,7 @@ button.tag {
   border-radius: 999px;
   padding: 0.05rem 0.5rem;
   background: var(--line);
-  color: var(--muted);
+  color: var(--ink);
   cursor: pointer;
 }
 .pill-b:hover,
@@ -1783,9 +1834,10 @@ button.who:hover .caret {
   flex-direction: column;
   gap: 0.4rem;
 }
-.condpick .b.pri small {
+.condpick .b.pri small,
+.b.pri small {
   color: inherit;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 /* Botones rápidos: descanso, diario y dinero */
@@ -2787,9 +2839,7 @@ button.eff.cond-pill {
 .mv-title h2 {
   margin: 0;
   font-size: 1.15rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .mv-title small {
   display: block;
@@ -2927,6 +2977,10 @@ button.eff.cond-pill {
 }
 
 /* Cinturón de la mochila */
+/* Hueco al final de Objetos para que la barra del cinturón no tape la última fila (n.º 158) */
+.belt-space {
+  height: 3.2rem;
+}
 .belt-wrap {
   position: sticky;
   bottom: 0;
@@ -3075,6 +3129,17 @@ button.eff.cond-pill {
 /* Modo máster y compartir con el máster */
 .mtop {
   justify-content: space-between;
+  flex-wrap: nowrap;
+}
+.mtop > div:first-child {
+  min-width: 0;
+}
+.mtop small {
+  display: block;
+}
+/* Hay más pestañas a la derecha: el borde se difumina */
+.tabrow .tabs.more {
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.2rem), transparent);
 }
 .mtop h1 {
   margin: 0;
@@ -3146,7 +3211,9 @@ button.eff.cond-pill {
   margin-top: 0.25rem;
 }
 .mtags .tag.warn {
-  color: var(--warn, #b26b00);
+  color: var(--ink);
+  border-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 16%, transparent);
 }
 .mtags .tag.bad {
   color: var(--bad);
@@ -3492,4 +3559,120 @@ button.eff.cond-pill {
   display: flex;
   gap: 0.35rem;
   flex-wrap: wrap;
+}
+
+/* El brujo (gótica) y el druida (uncial) tienen letras decorativas difíciles de leer:
+   nombre y títulos con una letra normal; la decorativa queda en los adornos (n.º 162) */
+:root[data-class='warlock'],
+:root[data-class='druid'] {
+  --f-title: 'Alegreya SC', var(--f-fallback);
+}
+h2,
+.nm {
+  font-family: var(--f-title, var(--f-display));
+}
+
+/* Saltos a las secciones de Partida (n.º 163) */
+.jumps {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 0.6rem;
+}
+.jumps .chip {
+  white-space: nowrap;
+}
+/* Secciones plegables de «Editar ficha» */
+.edsec > .edsum {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.edsec > .edsum::-webkit-details-marker {
+  display: none;
+}
+.edsec > .edsum::after {
+  content: '▾';
+  margin-left: auto;
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+.edsec:not([open]) > .edsum::after {
+  transform: rotate(-90deg);
+}
+.edsec > .edsum h2 {
+  margin: 0;
+}
+.edsec[open] > .edsum {
+  margin-bottom: 0.6rem;
+}
+
+/* Sin retrato, el hueco no ocupa media pantalla (n.º 163) */
+.portrait:has(.portrait-empty) {
+  aspect-ratio: auto;
+  height: 6rem;
+}
+
+/* Textos que se cortaban en el móvil (n.º 164) */
+@media (max-width: 480px) {
+  /* Ataque de una criatura: el daño en su propia línea */
+  .atkrow {
+    grid-template-columns: 1fr 4.5rem auto;
+  }
+  .atkrow input:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  /* Editar ficha: los campos de texto largos, a todo el ancho */
+  .row-ed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .row-ed > .f:has(input:not([data-num])),
+  .row-ed > label.f:has(textarea) {
+    grid-column: 1 / -1;
+  }
+  .ed .grid > .f:has(input:not([data-num])) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Asistente en el móvil: la cabecera de pasos en una línea (n.º 165) */
+.steps .stepn {
+  display: none;
+}
+@media (max-width: 480px) {
+  .steps .stepn {
+    display: inline;
+    color: var(--muted);
+    margin-right: 0.4rem;
+  }
+  .steps span:not(.on) {
+    display: none;
+  }
+}
+
+/* Listas de conjuros: el botón en una columna fija a la derecha; el nombre hace salto de línea (n.º 167) */
+.sp-row .it-head,
+.spell .it-head {
+  flex-wrap: nowrap;
+}
+.sp-row .it-head > .b:last-child,
+.spell .it-head > .btns:last-child,
+.spell .it-head > .b:last-child {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+/* Máster en el móvil: el bestiario sin cajita con scroll propio (la ventana ya lo tiene) (n.º 168) */
+@media (max-width: 700px) {
+  .bresults {
+    max-height: none;
+    overflow: visible;
+  }
+}
+.mfight .mhead {
+  margin-bottom: 0.4rem;
 }

@@ -31,7 +31,7 @@ function charsHTML() {
   <div class="charlist">${S.chars
     .map(
       x => `<div class="charrow ${x.id === S.active ? 'on' : ''}">
-      <button class="charpick" data-act="use" data-id="${x.id}">${x.story && x.story.img ? `<img class="avatar sm" src="${x.story.img}" alt="">` : '<span class="avatar sm ph" aria-hidden="true"></span>'}<span><b>${esc(x.name || 'Sin nombre')}</b><small>${esc([x.species, x.class && `${x.class} ${x.level}`].filter(Boolean).join(' · ') || 'Sin datos')}${x.id === S.active ? ' · en uso' : ''}</small></span></button>
+      <button class="charpick" data-act="use" data-id="${x.id}">${x.story && x.story.img ? `<img class="avatar sm" src="${x.story.img}" alt="">` : `<span class="avatar sm ph" aria-hidden="true">${esc((x.name || '?').trim().charAt(0).toUpperCase())}</span>`}<span><b>${esc(x.name || 'Sin nombre')}</b><small>${esc([x.species, x.class && `${x.class} ${x.level}`].filter(Boolean).join(' · ') || 'Sin datos')}${x.id === S.active ? ' · en uso' : ''}</small></span></button>
       <button class="b sm sq" data-act="char-menu" data-id="${x.id}" aria-label="Más opciones de ${esc(x.name)}" aria-expanded="${charMenu === x.id}">⋯</button>
       ${charMenu === x.id ? `<div class="charmenu"><button class="b sm" data-act="dup" data-id="${x.id}">Duplicar</button><button class="b sm bad" data-act="delchar" data-id="${x.id}">Borrar</button></div>` : ''}
     </div>`
@@ -47,8 +47,8 @@ function viewData(c) {
   <div class="ed-head"><h2>${c ? 'Copia de seguridad' : 'Importar ficha'}</h2><button class="b pri" data-act="tab" data-t="${c ? 'pj' : 'play'}">${c ? 'Hecho' : 'Volver'}</button></div>
   <p class="hint">Las fichas se guardan solo en este dispositivo. Exporta de vez en cuando para no perderlas o para pasarlas a otro dispositivo.</p>
   <section class="card"><h2>Importar</h2>
-    <p class="hint">Pega el JSON de una ficha (o de varias) o elige un archivo .json. Para pasar una ficha en papel: escanéala, copia las instrucciones de abajo y pásaselas a Claude junto al escaneo; pega aquí lo que te devuelva.</p>
-    <div class="btns" style="margin-bottom:.6rem"><button class="b" data-act="copy-prompt">Copiar instrucciones para Claude</button><label class="b" for="imp-file">Elegir archivo .json</label><input id="imp-file" type="file" accept=".json,application/json,text/plain" hidden></div>
+    <p class="hint">Pega el texto de una ficha (o de varias) o elige su archivo (.json). Para pasar una ficha en papel: escanéala, copia las instrucciones de abajo y pásaselas a Claude junto al escaneo; pega aquí lo que te devuelva.</p>
+    <div class="btns" style="margin-bottom:.6rem"><button class="b" data-act="copy-prompt">Copiar instrucciones para Claude</button><label class="b" for="imp-file">Elegir archivo</label><input id="imp-file" type="file" accept=".json,application/json,text/plain" hidden></div>
     <textarea class="code" id="imp-text" placeholder='{"name": "…", "classKey": "…", …}'></textarea>
     <div class="btns" style="margin-top:.6rem"><button class="b pri" data-act="import">Importar</button></div><p class="hint" id="imp-msg" role="status"></p></section>
   ${
@@ -56,7 +56,7 @@ function viewData(c) {
       ? `<section class="card"><h2>Exportar</h2>
     <p class="hint">Abajo tienes la ficha de ${esc(c.name)}. «Copiar todas las fichas» guarda todos tus personajes de una vez.</p>
     <textarea class="code" id="exp-text" readonly>${esc(JSON.stringify(c, null, 2))}</textarea>
-    <div class="btns" style="margin-top:.6rem"><button class="b pri" data-act="dl-exp">Descargar ficha (.json)</button><button class="b" data-act="dl-all">Descargar todas</button><button class="b" data-act="copy-exp">Copiar JSON</button><button class="b" data-act="copy-all">Copiar todas</button></div><p class="hint" style="margin-top:.4rem">Recomendado: descarga el archivo y, en el otro dispositivo, usa «Elegir archivo .json». Copiar y pegar puede cortar el texto si la ficha es grande (por ejemplo, con retrato).</p></section>`
+    <div class="btns" style="margin-top:.6rem"><button class="b pri" data-act="dl-exp">Descargar ficha (.json)</button><button class="b" data-act="dl-all">Descargar todas</button><button class="b" data-act="copy-exp">Copiar como texto</button><button class="b" data-act="copy-all">Copiar todas</button></div><p class="hint" style="margin-top:.4rem">Recomendado: descarga el archivo y, en el otro dispositivo, usa «Elegir archivo». Copiar y pegar puede cortar el texto si la ficha es grande (por ejemplo, con retrato).</p></section>`
       : ''
   }
   </div>`;

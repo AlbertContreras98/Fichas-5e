@@ -9,9 +9,14 @@ Object.assign(A, {
     closeModal();
     render();
     scrollTo(0, 0);
-    toast(
-      '<div class="t-label">Modo máster</div><div class="t-parts">Para volver a tus fichas: ⚙ Ajustes → Modo jugador.</div>'
-    );
+    /* Solo la primera vez: después ya se sabe y tapa la pantalla */
+    if (!MST.seen) {
+      MST.seen = 1;
+      masterSave();
+      toast(
+        '<div class="t-label">Modo máster</div><div class="t-parts">Para volver a tus fichas: ⚙ Ajustes → Modo jugador.</div>'
+      );
+    }
   },
   'master-off': () => {
     MST.on = false;

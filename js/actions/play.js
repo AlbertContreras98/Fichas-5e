@@ -8,6 +8,13 @@ Object.assign(A, {
     render();
     scrollTo(0, 0);
   },
+  /* Salta a una sección de la página (Partida) */
+  jump: el => {
+    const h = [...document.querySelectorAll('#view .card h2')].find(x =>
+      x.textContent.trim().startsWith(el.dataset.k)
+    );
+    if (h) h.closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  },
   'close-toast': el => el.closest('.toast').remove(),
   'close-modal': closeModal,
   pip: el => {

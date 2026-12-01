@@ -1,6 +1,8 @@
 /* Glosario para jugadores novatos (reglas de 2024). Textos breves escritos para esta app. */
 window.GLOSS={
 /* Estadísticas */
+cr:{t:'Valor de desafío (VD)',d:'Lo peligrosa que es una criatura. VD 1/8 o 1/4 es muy poco (un goblin, un lobo); VD 1 aguanta a un grupo de nivel 1; VD 5 o más ya es un enemigo serio. En Forma salvaje, tu nivel limita el VD de las bestias en que te puedes convertir.'},
+coins:{t:'Monedas',d:'PPt = piezas de platino · PO = piezas de oro · PE = piezas de electro · PP = piezas de plata · PC = piezas de cobre. 1 PPt = 10 PO = 20 PE = 100 PP = 1000 PC. Casi todos los precios del manual van en PO.'},
 ca:{t:'Clase de Armadura (CA)',d:'Lo difícil que es impactarte. Cuando alguien te ataca, tira 1d20 + su bonificador; si iguala o supera tu CA, te impacta.'},
 init:{t:'Iniciativa',d:'Decide el orden de los turnos al empezar un combate. Cuando el máster lo pida, tira 1d20 y suma este número. Quien saca más actúa antes.'},
 speed:{t:'Velocidad',d:'Los pies que puedes moverte en tu turno (cada casilla suele ser de 5 pies). Puedes repartir el movimiento antes y después de tu acción.'},

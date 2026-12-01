@@ -6,7 +6,8 @@ function totalCp(c) {
 }
 function moneyHTML(c) {
   const tot = totalCp(c);
-  return `<div class="coins">${COINS.map(([k, l]) => `<label>${l}<input id="coin-${k}" type="number" inputmode="numeric" min="0" data-path="coins.${k}" data-num="1" value="${c.coins[k]}"></label>`).join('')}</div>
+  const CN = { pp: 'platino', gp: 'oro', ep: 'electro', sp: 'plata', cp: 'cobre' };
+  return `<p class="hint">${term('¿Qué es cada moneda?', 'coins')}</p><div class="coins">${COINS.map(([k, l]) => `<label title="Piezas de ${CN[k]}">${l} <small class="muted">${CN[k]}</small><input id="coin-${k}" type="number" inputmode="numeric" min="0" data-path="coins.${k}" data-num="1" value="${c.coins[k]}"></label>`).join('')}</div>
       <p class="total">Total: ${(tot / 100).toLocaleString('es-ES', { maximumFractionDigits: 2 })} PO en monedas</p>
       <h3>Pagar o cobrar</h3>
       <div class="pay"><input id="pay-amt" type="number" inputmode="numeric" min="0" placeholder="0" aria-label="Cantidad"><select id="pay-coin" aria-label="Moneda">${COINS.map(([k, l]) => `<option value="${k}" ${k === 'gp' ? 'selected' : ''}>${l}</option>`).join('')}</select>
@@ -929,7 +930,7 @@ function itemSheet(id) {
       )}
       ${f('Notas', `<textarea id="it-notes" rows="2" placeholder="Opcional">${esc(e.notes || '')}</textarea>`, 'wide')}
     </div>
-    <div class="btns"><button class="b pri" data-act="item-save" data-id="${e.id}">Guardar</button><button class="b" data-act="${back}">Cancelar</button><button class="b bad" data-act="item-delask" data-id="${e.id}" style="margin-left:auto">Borrar</button></div>`);
+    <div class="btns"><button class="b pri" data-act="item-save" data-id="${e.id}">Guardar</button><button class="b bad" data-act="item-delask" data-id="${e.id}" style="margin-left:auto">Borrar</button></div>`);
 }
 /* Categorías plegadas de la mochila (se recuerdan en este dispositivo) */
 const INV_SHUT = 'fichas-inv-plegadas';
@@ -981,9 +982,17 @@ function invHTML(c) {
       : '<p class="empty">Sin objetos todavía.</p>';
   const att = attuned(c),
     anyAtt = c.equipment.some(e => e.mi && e.mi.att);
-  return `<div class="btns" style="margin-bottom:.4rem"><button class="b sm pri" data-act="item-new">Añadir objeto</button>${anyAtt ? `<span class="badge" style="${att > 3 ? 'color:var(--bad)' : ''}">Sintonización ${att}/3</span>` : ''}</div>${items}
-    <p class="hint" style="margin-top:.6rem">${(ci => `${term('Peso', 'r_carry')}: llevas unas <b>${ci.total} libras</b> de las ${ci.cap} que puedes cargar${ci.total > ci.cap ? ' <b>(te pasas: pregunta al máster)</b>' : ''}.${ci.unknown ? ` Sin contar ${ci.unknown} ${ci.unknown === 1 ? 'objeto' : 'objetos'} de peso desconocido.` : ''} Solo importa si tu máster usa la carga.`)(carryInfo(c))}</p>
-    <p class="hint">Toca un objeto para ver qué hace, usarlo, cambiarle el nombre o borrarlo. Las armas, armaduras y herramientas están en la pestaña Partida.${c.equipment.some(inBelt) ? ' Los mapas, las pociones, el kit de sanador, las raciones y la munición están en el cinturón de abajo.' : ''}</p>${beltHTML(c)}`;
+  /* Lo que va en el cinturón no sale en la lista: se dice arriba, donde se busca (n.º 158) */
+  const belt = c.equipment.filter(inBelt),
+    beltTxt = belt.length
+      ? `<p class="hint belt-hint">En el <b>cinturón</b> (los botones de abajo): ${belt
+          .slice(0, 6)
+          .map(e => `${esc(e.name)}${+e.qty > 1 ? ` (${e.qty})` : ''}`)
+          .join(', ')}${belt.length > 6 ? '…' : ''}. No salen en esta lista.</p>`
+      : '';
+  return `<div class="btns" style="margin-bottom:.4rem"><button class="b sm pri" data-act="item-new">Añadir objeto</button>${anyAtt ? `<span class="badge" style="${att > 3 ? 'color:var(--bad)' : ''}">Sintonización ${att}/3</span>` : ''}</div>${beltTxt}${items}
+    <p class="hint" style="margin-top:.6rem">${(ci => `${term('Peso', 'r_carry')}: llevas unas <b>${ci.total.toLocaleString('es-ES')} libras</b> de las ${ci.cap.toLocaleString('es-ES')} que puedes cargar${ci.total > ci.cap ? ' <b>(te pasas: pregunta al máster)</b>' : ''}.${ci.unknown ? ` Sin contar ${ci.unknown} ${ci.unknown === 1 ? 'objeto' : 'objetos'} de peso desconocido.` : ''} Solo importa si tu máster usa la carga.`)(carryInfo(c))}</p>
+    <p class="hint">Toca un objeto para ver qué hace, usarlo, cambiarle el nombre o borrarlo. Las armas, armaduras y herramientas están en la pestaña Partida.</p>${belt.length ? '<div class="belt-space" aria-hidden="true"></div>' : ''}${beltHTML(c)}`;
 }
 function refreshInv() {
   const b = $('#inv-body');
